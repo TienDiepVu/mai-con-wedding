@@ -50,7 +50,7 @@ export function HeroSection({ guestName }: HeroSectionProps) {
             </div>
             <div className="flex items-center gap-2 rounded-2xl border border-gold-500/30 bg-crimson-950/35 px-4 py-2.5">
               <MapPin className="h-4 w-4 text-gold-400" />
-              <span>GEM Center, Quận 1, TP. HCM</span>
+              <span>{weddingConfig.events[2].address}</span>
             </div>
           </div>
 

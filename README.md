@@ -11,7 +11,7 @@ npm run dev
 
 Mở trình duyệt tại `http://localhost:5173`.
 Bạn có thể cá nhân hoá tên khách mời qua URL, ví dụ:
-`http://localhost:5173/?guest=Anh+Minh+Tuấn`
+`http://localhost:5173/?guest=Anh+Tiến+Điệp`
 
 ## 2. Tuỳ chỉnh nội dung thiệp cưới
 
