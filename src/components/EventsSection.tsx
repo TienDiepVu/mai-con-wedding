@@ -21,11 +21,11 @@ export function EventsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: idx * 0.1 }}
-              className="flex flex-col justify-between rounded-3xl border border-crimson-600/15 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              className="flex flex-col justify-between rounded-3xl border border-sage-600/15 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-crimson-600 px-3 py-1 text-[11px] font-semibold tracking-wider text-ivory-50 uppercase">
+                  <span className="rounded-full bg-sage-600 px-3 py-1 text-[11px] font-semibold tracking-wider text-ivory-50 uppercase">
                     {evt.subtitle}
                   </span>
                   <div className="flex items-center gap-1" title="Gợi ý trang phục">
@@ -39,24 +39,24 @@ export function EventsSection() {
                   </div>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-bold text-[#2B1B1B]">
+                <h3 className="mt-4 font-display text-2xl font-bold text-[#1F2D24]">
                   {evt.title}
                 </h3>
 
-                <div className="mt-4 space-y-2.5 text-sm text-[#5B4242]">
+                <div className="mt-4 space-y-2.5 text-sm text-[#435449]">
                   <div className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 shrink-0 text-crimson-600" />
-                    <span className="font-semibold text-crimson-700">{evt.time}</span>
+                    <Clock className="h-4 w-4 shrink-0 text-sage-600" />
+                    <span className="font-semibold text-sage-700">{evt.time}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Calendar className="h-4 w-4 shrink-0 text-crimson-600" />
+                    <Calendar className="h-4 w-4 shrink-0 text-sage-600" />
                     <span>{evt.dateLabel}</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-crimson-600" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" />
                     <div>
-                      <p className="font-semibold text-[#2B1B1B]">{evt.venueName}</p>
-                      <p className="text-xs leading-relaxed text-[#6B4F4F]">
+                      <p className="font-semibold text-[#1F2D24]">{evt.venueName}</p>
+                      <p className="text-xs leading-relaxed text-[#526358]">
                         {evt.address}
                       </p>
                     </div>
@@ -68,7 +68,7 @@ export function EventsSection() {
                 href={evt.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-crimson-600/25 bg-crimson-50/70 px-4 py-2.5 text-xs font-semibold tracking-wide text-crimson-700 uppercase transition hover:bg-crimson-600 hover:text-ivory-50"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-sage-600/25 bg-sage-50/70 px-4 py-2.5 text-xs font-semibold tracking-wide text-sage-700 uppercase transition hover:bg-sage-600 hover:text-ivory-50"
               >
                 <span>Mở Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -83,7 +83,7 @@ export function EventsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-10 overflow-hidden rounded-3xl border border-crimson-600/15 bg-white p-2 shadow-sm"
+          className="mt-10 overflow-hidden rounded-3xl border border-sage-600/15 bg-white p-2 shadow-sm"
         >
           <iframe
             title="Bản đồ địa điểm tiệc cưới GEM Center"

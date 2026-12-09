@@ -56,7 +56,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
           particleCount: 45,
           spread: 60,
           origin: { y: 0.7 },
-          colors: ['#B91C1C', '#D4AF37', '#FFFDF9'],
+          colors: ['#4F6D54', '#C9A962', '#FAFBF7'],
         });
       }
     } catch (err) {
@@ -67,7 +67,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
   };
 
   return (
-    <section id="rsvp" className="relative bg-crimson-velvet py-20 text-ivory-50 sm:py-24">
+    <section id="rsvp" className="relative bg-sage-velvet py-20 text-ivory-50 sm:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Phản Hồi Tham Dự"
@@ -80,17 +80,17 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl border border-gold-500/35 bg-ivory-50 p-6 text-[#2B1B1B] shadow-2xl sm:p-9"
+          className="rounded-3xl border border-gold-500/35 bg-ivory-50 p-6 text-[#1F2D24] shadow-2xl sm:p-9"
         >
           {submitted ? (
             <div className="py-8 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-crimson-50 text-crimson-600">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage-50 text-sage-600">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
-              <h3 className="mt-4 font-display text-3xl font-bold text-crimson-700">
+              <h3 className="mt-4 font-display text-3xl font-bold text-sage-700">
                 Cảm Ơn {guestName}!
               </h3>
-              <p className="mt-2 text-sm text-[#6B4F4F]">
+              <p className="mt-2 text-sm text-[#526358]">
                 {status === 'attending'
                   ? 'Chúng mình đã ghi nhận xác nhận tham dự của bạn. Hẹn gặp bạn trong ngày vui nhé!'
                   : 'Dù không thể có mặt trực tiếp, tình cảm và lời chúc của bạn luôn rất đáng quý với chúng mình.'}
@@ -98,7 +98,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-6 rounded-full border border-crimson-600/30 px-5 py-2 text-xs font-semibold text-crimson-700 transition hover:bg-crimson-50 cursor-pointer"
+                className="mt-6 rounded-full border border-sage-600/30 px-5 py-2 text-xs font-semibold text-sage-700 transition hover:bg-sage-50 cursor-pointer"
               >
                 Cập nhật lại thông tin
               </button>
@@ -107,7 +107,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#4A2E2E] uppercase">
+                  <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#334439] uppercase">
                     Tên của bạn *
                   </label>
                   <input
@@ -116,12 +116,12 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="Ví dụ: Anh Minh / Chị Lan"
-                    className="w-full rounded-2xl border border-crimson-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15"
+                    className="w-full rounded-2xl border border-sage-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#4A2E2E] uppercase">
+                  <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#334439] uppercase">
                     Số điện thoại
                   </label>
                   <input
@@ -129,13 +129,13 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Để ban tổ chức tiện liên hệ"
-                    className="w-full rounded-2xl border border-crimson-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15"
+                    className="w-full rounded-2xl border border-sage-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold tracking-wide text-[#4A2E2E] uppercase">
+                <label className="mb-2 block text-xs font-semibold tracking-wide text-[#334439] uppercase">
                   Bạn có thể tham dự không?
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -144,8 +144,8 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                     onClick={() => setStatus('attending')}
                     className={`flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition cursor-pointer ${
                       status === 'attending'
-                        ? 'border-crimson-600 bg-crimson-600 text-ivory-50 shadow-md'
-                        : 'border-crimson-600/20 bg-white text-[#4A2E2E] hover:bg-crimson-50'
+                        ? 'border-sage-600 bg-sage-600 text-ivory-50 shadow-md'
+                        : 'border-sage-600/20 bg-white text-[#334439] hover:bg-sage-50'
                     }`}
                   >
                     <HeartHandshake className="h-4 w-4" />
@@ -156,8 +156,8 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                     onClick={() => setStatus('declined')}
                     className={`rounded-2xl border px-4 py-3 text-sm font-semibold transition cursor-pointer ${
                       status === 'declined'
-                        ? 'border-crimson-800 bg-crimson-800 text-ivory-50 shadow-md'
-                        : 'border-crimson-600/20 bg-white text-[#4A2E2E] hover:bg-crimson-50'
+                        ? 'border-sage-800 bg-sage-800 text-ivory-50 shadow-md'
+                        : 'border-sage-600/20 bg-white text-[#334439] hover:bg-sage-50'
                     }`}
                   >
                     Rất tiếc bận rồi
@@ -166,15 +166,15 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
               </div>
 
               {status === 'attending' && (
-                <div className="grid gap-4 rounded-2xl border border-crimson-100 bg-crimson-50/40 p-4 sm:grid-cols-12">
+                <div className="grid gap-4 rounded-2xl border border-sage-100 bg-sage-50/50 p-4 sm:grid-cols-12">
                   <div className="sm:col-span-4">
-                    <label className="mb-1.5 block text-xs font-semibold text-[#4A2E2E] uppercase">
+                    <label className="mb-1.5 block text-xs font-semibold text-[#334439] uppercase">
                       Số người đi
                     </label>
                     <select
                       value={guestCount}
                       onChange={(e) => setGuestCount(Number(e.target.value))}
-                      className="w-full rounded-xl border border-crimson-600/20 bg-white px-3 py-2.5 text-sm outline-none"
+                      className="w-full rounded-xl border border-sage-600/20 bg-white px-3 py-2.5 text-sm outline-none"
                     >
                       {[1, 2, 3, 4, 5].map((n) => (
                         <option key={n} value={n}>
@@ -185,7 +185,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                   </div>
 
                   <div className="sm:col-span-8">
-                    <label className="mb-1.5 block text-xs font-semibold text-[#4A2E2E] uppercase">
+                    <label className="mb-1.5 block text-xs font-semibold text-[#334439] uppercase">
                       Buổi lễ tham dự
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -198,8 +198,8 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                             onClick={() => toggleEvent(evt.id)}
                             className={`rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                               checked
-                                ? 'border-crimson-600 bg-crimson-600 text-ivory-50'
-                                : 'border-crimson-600/25 bg-white text-[#4A2E2E]'
+                                ? 'border-sage-600 bg-sage-600 text-ivory-50'
+                                : 'border-sage-600/25 bg-white text-[#334439]'
                             }`}
                           >
                             {evt.title}
@@ -212,7 +212,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#4A2E2E] uppercase">
+                <label className="mb-1.5 block text-xs font-semibold tracking-wide text-[#334439] uppercase">
                   Ghi chú thêm (ăn chay, dị ứng món...)
                 </label>
                 <textarea
@@ -220,7 +220,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Nhắn nhỏ cho cô dâu chú rể nếu có yêu cầu đặc biệt..."
-                  className="w-full rounded-2xl border border-crimson-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15"
+                  className="w-full rounded-2xl border border-sage-600/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15"
                 />
               </div>
 
@@ -233,7 +233,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-crimson-600 py-3.5 text-sm font-bold tracking-wider text-ivory-50 uppercase shadow-lg transition hover:bg-crimson-700 disabled:opacity-60 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-sage-600 py-3.5 text-sm font-bold tracking-wider text-ivory-50 uppercase shadow-lg transition hover:bg-sage-700 disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -243,9 +243,9 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
                 <span>{submitting ? 'Đang gửi xác nhận...' : 'Gửi Xác Nhận Tham Dự'}</span>
               </button>
 
-              <p className="text-center text-[11px] text-[#8A6D6D]">
+              <p className="text-center text-[11px] text-[#64756A]">
                 Chế độ lưu trữ hiện tại:{' '}
-                <span className="font-semibold text-crimson-700 uppercase">
+                <span className="font-semibold text-sage-700 uppercase">
                   {provider === 'local' ? 'Demo (LocalStorage)' : provider}
                 </span>
               </p>

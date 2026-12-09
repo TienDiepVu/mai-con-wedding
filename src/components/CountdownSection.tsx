@@ -50,7 +50,7 @@ export function CountdownSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-crimson-velvet py-20 text-ivory-50 sm:py-24">
+    <section className="relative overflow-hidden bg-sage-velvet py-20 text-ivory-50 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Đếm Ngược Khoảnh Khắc"
@@ -70,7 +70,7 @@ export function CountdownSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.08 }}
-                  className="flex flex-col items-center justify-center rounded-3xl border border-gold-500/35 bg-crimson-950/45 px-4 py-7 backdrop-blur-sm"
+                  className="flex flex-col items-center justify-center rounded-3xl border border-gold-500/35 bg-sage-950/45 px-4 py-7 backdrop-blur-sm"
                 >
                   <span className="font-display text-5xl font-bold tracking-tight text-gold-400 sm:text-6xl">
                     {String(unit.value).padStart(2, '0')}
@@ -93,18 +93,18 @@ export function CountdownSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mx-auto w-full max-w-sm rounded-3xl border border-gold-500/40 bg-ivory-50 p-6 text-[#2B1B1B] shadow-2xl lg:col-span-5"
+            className="mx-auto w-full max-w-sm rounded-3xl border border-gold-500/40 bg-ivory-50 p-6 text-[#1F2D24] shadow-2xl lg:col-span-5"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-crimson-100 pb-3">
-              <span className="font-display text-2xl font-bold text-crimson-700">
+            <div className="mb-4 flex items-center justify-between border-b border-sage-100 pb-3">
+              <span className="font-display text-2xl font-bold text-sage-700">
                 Tháng 12 / 2026
               </span>
-              <span className="rounded-full bg-crimson-50 px-3 py-1 text-[11px] font-semibold text-crimson-700">
+              <span className="rounded-full bg-sage-50 px-3 py-1 text-[11px] font-semibold text-sage-700">
                 Ngày Hỉ
               </span>
             </div>
 
-            <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-[#6B4F4F]">
+            <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-[#526358]">
               {WEEK_HEADERS.map((d) => (
                 <div key={d} className="py-1">
                   {d}
@@ -122,8 +122,8 @@ export function CountdownSection() {
                     key={day}
                     className={`relative flex h-9 items-center justify-center rounded-full font-medium ${
                       isWeddingDay
-                        ? 'bg-crimson-600 font-bold text-ivory-50 shadow-md'
-                        : 'text-[#3F2A2A]'
+                        ? 'bg-sage-600 font-bold text-ivory-50 shadow-md'
+                        : 'text-[#2D3C32]'
                     }`}
                   >
                     {isWeddingDay && (

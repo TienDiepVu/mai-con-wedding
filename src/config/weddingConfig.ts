@@ -94,7 +94,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'Tư Gia Nhà Gái',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=128+Phan+Xich+Long+Phu+Nhuan+HCMC',
-      dressCode: ['#B91C1C', '#FFFDF9', '#D4AF37'],
+      dressCode: ['#4F6D54', '#FAFBF7', '#C9A962'],
     },
     {
       id: 'thanh-hon',
@@ -105,7 +105,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'Tư Gia Nhà Trai',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=45+Nguyen+Thi+Minh+Khai+Quan+3+HCMC',
-      dressCode: ['#B91C1C', '#FFFDF9', '#2B1B1B'],
+      dressCode: ['#4F6D54', '#FAFBF7', '#1F2D24'],
     },
     {
       id: 'tiec-cuoi',
@@ -116,7 +116,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'GEM Center — Sảnh Saltus',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=GEM+Center+8+Nguyen+Binh+Khiem+Quan+1+HCMC',
-      dressCode: ['#B91C1C', '#F3E6D6', '#1F1A1A'],
+      dressCode: ['#4F6D54', '#E3E9DC', '#233327'],
     },
   ],
 

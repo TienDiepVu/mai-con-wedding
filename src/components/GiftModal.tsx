@@ -30,7 +30,7 @@ export function GiftModal({ isOpen, onClose }: GiftModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-crimson-950/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-sage-950/75 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
@@ -43,20 +43,20 @@ export function GiftModal({ isOpen, onClose }: GiftModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Đóng hộp mừng cưới"
-              className="absolute top-4 right-4 rounded-full bg-crimson-50 p-2 text-crimson-700 transition hover:bg-crimson-600 hover:text-ivory-50 cursor-pointer"
+              className="absolute top-4 right-4 rounded-full bg-sage-50 p-2 text-sage-700 transition hover:bg-sage-600 hover:text-ivory-50 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="text-center">
-              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-crimson-600 text-gold-400 shadow">
+              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-sage-600 text-gold-400 shadow">
                 <Gift className="h-6 w-6" />
               </div>
-              <h3 className="font-display text-3xl font-bold text-[#2B1B1B]">
+              <h3 className="font-display text-3xl font-bold text-[#1F2D24]">
                 Hộp Mừng Cưới Online
               </h3>
-              <p className="mt-1.5 text-xs text-[#6B4F4F] sm:text-sm">
-                Cảm ơn tình cảm của bạn dành cho Minh Khang &amp; Thảo Vy
+              <p className="mt-1.5 text-xs text-[#526358] sm:text-sm">
+                Cảm ơn tình cảm của bạn dành cho {weddingConfig.coupleHeadline}
               </p>
             </div>
 
@@ -71,10 +71,10 @@ export function GiftModal({ isOpen, onClose }: GiftModalProps) {
                 return (
                   <div
                     key={acc.id}
-                    className="flex flex-col items-center rounded-3xl border border-crimson-600/15 bg-white p-5 text-center shadow-sm"
+                    className="flex flex-col items-center rounded-3xl border border-sage-600/15 bg-white p-5 text-center shadow-sm"
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-crimson-700 uppercase">
-                      <DoubleHappinessIcon className="h-4 w-4 text-crimson-600" />
+                    <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-sage-700 uppercase">
+                      <DoubleHappinessIcon className="h-4 w-4 text-sage-600" />
                       <span>{acc.ownerRole}</span>
                     </div>
 
@@ -86,18 +86,18 @@ export function GiftModal({ isOpen, onClose }: GiftModalProps) {
                       />
                     </div>
 
-                    <p className="text-xs font-semibold text-[#6B4F4F]">{acc.bankName}</p>
-                    <p className="mt-0.5 text-sm font-bold text-[#2B1B1B]">
+                    <p className="text-xs font-semibold text-[#526358]">{acc.bankName}</p>
+                    <p className="mt-0.5 text-sm font-bold text-[#1F2D24]">
                       {acc.ownerName}
                     </p>
-                    <p className="mt-1 font-mono text-base font-bold tracking-wide text-crimson-700">
+                    <p className="mt-1 font-mono text-base font-bold tracking-wide text-sage-700">
                       {acc.accountNumber}
                     </p>
 
                     <button
                       type="button"
                       onClick={() => handleCopy(acc.id, acc.accountNumber)}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-crimson-50 py-2.5 text-xs font-semibold text-crimson-700 transition hover:bg-crimson-600 hover:text-ivory-50 cursor-pointer"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-sage-50 py-2.5 text-xs font-semibold text-sage-700 transition hover:bg-sage-600 hover:text-ivory-50 cursor-pointer"
                     >
                       {isCopied ? (
                         <>

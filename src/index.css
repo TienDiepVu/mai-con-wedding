@@ -5,23 +5,24 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-script: "Dancing Script", cursive;
 
-  --color-crimson-50: #fef2f2;
-  --color-crimson-100: #fee2e2;
-  --color-crimson-200: #fecaca;
-  --color-crimson-500: #e11d48;
-  --color-crimson-600: #b91c1c;
-  --color-crimson-700: #991b1b;
-  --color-crimson-800: #7f1d1d;
-  --color-crimson-900: #6e0d15;
-  --color-crimson-950: #45060b;
+  --color-sage-50: #f3f7f4;
+  --color-sage-100: #e3ece5;
+  --color-sage-200: #c7d9cc;
+  --color-sage-400: #87a88e;
+  --color-sage-500: #6b8e73;
+  --color-sage-600: #4f6d54;
+  --color-sage-700: #3d5642;
+  --color-sage-800: #2f4434;
+  --color-sage-900: #233327;
+  --color-sage-950: #162219;
 
-  --color-ivory-50: #fffdf9;
-  --color-ivory-100: #faf3eb;
-  --color-ivory-200: #f3e6d6;
+  --color-ivory-50: #fafbf7;
+  --color-ivory-100: #f2f5ee;
+  --color-ivory-200: #e3e9dc;
 
-  --color-gold-400: #e2c15a;
-  --color-gold-500: #d4af37;
-  --color-gold-600: #b58d26;
+  --color-gold-400: #d8bb76;
+  --color-gold-500: #c9a962;
+  --color-gold-600: #a88842;
 }
 
 @layer base {
@@ -31,27 +32,27 @@
   }
 }
 
-/* Họa tiết vân giấy lụa & họa tiết chữ Hỉ tinh tế */
+/* Họa tiết vân giấy lụa & ánh xanh sage nhẹ nhàng */
 .bg-silk-pattern {
-  background-color: #fffdf9;
+  background-color: #fafbf7;
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(185, 28, 28, 0.04) 0%, transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+    radial-gradient(circle at 20% 20%, rgba(79, 109, 84, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(201, 169, 98, 0.07) 0%, transparent 45%);
 }
 
-.bg-crimson-velvet {
-  background: radial-gradient(circle at 30% 20%, #b91c1c 0%, #88131d 55%, #5c0810 100%);
+.bg-sage-velvet {
+  background: radial-gradient(circle at 30% 20%, #58785e 0%, #3b5440 55%, #223326 100%);
 }
 
 .gold-foil-text {
-  background: linear-gradient(135deg, #f3e09d 0%, #d4af37 45%, #fbe8a6 70%, #b58d26 100%);
+  background: linear-gradient(135deg, #f0dfb0 0%, #c9a962 45%, #f5e6bf 70%, #a88842 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .gold-border-subtle {
-  border-color: rgba(212, 175, 55, 0.35);
+  border-color: rgba(201, 169, 98, 0.35);
 }
 
 /* Custom scrollbar nhẹ nhàng */
@@ -60,10 +61,10 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf3eb;
+  background: #f2f5ee;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b91c1c;
+  background: #4f6d54;
   border-radius: 9999px;
 }

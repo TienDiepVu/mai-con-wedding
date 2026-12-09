@@ -112,7 +112,7 @@ export function FloatingControls({
           type="button"
           onClick={onToggleMusic}
           title={weddingConfig.musicTitle}
-          className="group flex items-center gap-2.5 rounded-full border border-crimson-600/20 bg-ivory-50/90 px-3.5 py-2 text-xs font-semibold text-crimson-800 shadow-lg backdrop-blur-md transition hover:border-crimson-600/40 hover:bg-white cursor-pointer"
+          className="group flex items-center gap-2.5 rounded-full border border-sage-600/20 bg-ivory-50/90 px-3.5 py-2 text-xs font-semibold text-sage-800 shadow-lg backdrop-blur-md transition hover:border-sage-600/40 hover:bg-white cursor-pointer"
         >
           <motion.span
             animate={isPlayingMusic ? { rotate: 360 } : { rotate: 0 }}
@@ -121,7 +121,7 @@ export function FloatingControls({
                 ? { repeat: Infinity, duration: 4, ease: 'linear' }
                 : { duration: 0.3 }
             }
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-crimson-600 text-ivory-50"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-sage-600 text-ivory-50"
           >
             <Disc3 className="h-4 w-4" />
           </motion.span>
@@ -129,9 +129,9 @@ export function FloatingControls({
             {isPlayingMusic ? 'Đang phát nhạc' : 'Bật nhạc nền'}
           </span>
           {isPlayingMusic ? (
-            <Pause className="h-3.5 w-3.5 text-crimson-600" />
+            <Pause className="h-3.5 w-3.5 text-sage-600" />
           ) : (
-            <Play className="h-3.5 w-3.5 text-crimson-600" />
+            <Play className="h-3.5 w-3.5 text-sage-600" />
           )}
         </button>
       </div>
@@ -139,7 +139,7 @@ export function FloatingControls({
       {/* Thanh điều hướng nổi hiện đại phía dưới */}
       <nav
         aria-label="Điều hướng nhanh"
-        className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-crimson-700/15 bg-ivory-50/95 p-1.5 shadow-[0_12px_40px_rgba(110,13,21,0.18)] backdrop-blur-lg"
+        className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-sage-700/15 bg-ivory-50/95 p-1.5 shadow-[0_12px_40px_rgba(34,51,38,0.16)] backdrop-blur-lg"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -153,14 +153,14 @@ export function FloatingControls({
               className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors duration-200 ${
                 isActive
                   ? 'text-ivory-50'
-                  : 'text-[#4A2E2E] hover:bg-crimson-50 hover:text-crimson-700'
+                  : 'text-[#334439] hover:bg-sage-50 hover:text-sage-700'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="floating-nav-active-pill"
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 -z-10 rounded-full bg-crimson-600 shadow-sm"
+                  className="absolute inset-0 -z-10 rounded-full bg-sage-600 shadow-sm"
                 />
               )}
               <Icon className="h-4 w-4 shrink-0" />
@@ -169,7 +169,7 @@ export function FloatingControls({
           );
         })}
 
-        <span className="mx-0.5 h-5 w-px shrink-0 bg-crimson-200" aria-hidden="true" />
+        <span className="mx-0.5 h-5 w-px shrink-0 bg-sage-200" aria-hidden="true" />
 
         <button
           type="button"
@@ -177,8 +177,8 @@ export function FloatingControls({
           aria-pressed={isGiftModalOpen}
           className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
             isGiftModalOpen
-              ? 'border-crimson-600 bg-crimson-600 text-ivory-50 shadow-sm'
-              : 'border-crimson-600/25 bg-crimson-50/75 text-crimson-700 hover:bg-crimson-100'
+              ? 'border-sage-600 bg-sage-600 text-ivory-50 shadow-sm'
+              : 'border-sage-600/25 bg-sage-50/80 text-sage-700 hover:bg-sage-100'
           }`}
         >
           <Gift className="h-4 w-4 shrink-0" />

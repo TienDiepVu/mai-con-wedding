@@ -85,7 +85,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-ivory-50 text-[#2B1B1B] pb-20 sm:pb-0">
+    <div className="min-h-screen bg-ivory-50 text-[#1F2D24] pb-20 sm:pb-0">
       {musicSrc && (
         <audio
           ref={audioRef}
@@ -129,19 +129,19 @@ export function App() {
         <section className="bg-ivory-100/90 py-14 text-center">
           <div className="mx-auto max-w-xl px-5">
             <DoubleHappinessIcon
-              className="mx-auto h-11 w-11 text-crimson-600"
+              className="mx-auto h-11 w-11 text-sage-600"
               variant="seal"
             />
-            <h2 className="mt-4 font-display text-3xl font-semibold text-[#2B1B1B]">
+            <h2 className="mt-4 font-display text-3xl font-semibold text-[#1F2D24]">
               Gửi Quà Mừng Cưới
             </h2>
-            <p className="mt-2 text-sm text-[#6B4F4F]">
+            <p className="mt-2 text-sm text-[#526358]">
               Nếu bạn ở xa không thể tham dự trực tiếp, có thể gửi lời chúc phúc hoặc quà mừng tới đôi uyên ương tại đây.
             </p>
             <button
               type="button"
               onClick={() => setIsGiftModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-crimson-600 px-7 py-3 text-xs font-bold tracking-wider text-ivory-50 uppercase shadow-lg transition hover:bg-crimson-700 cursor-pointer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-sage-600 px-7 py-3 text-xs font-bold tracking-wider text-ivory-50 uppercase shadow-lg transition hover:bg-sage-700 cursor-pointer"
             >
               <Gift className="h-4 w-4 text-gold-400" />
               <span>Mở Hộp Mừng Cưới (VietQR)</span>
@@ -150,7 +150,7 @@ export function App() {
         </section>
       </main>
 
-      <footer className="bg-crimson-950 py-12 pb-24 text-center text-ivory-200 sm:pb-14">
+      <footer className="bg-sage-950 py-12 pb-24 text-center text-ivory-200 sm:pb-14">
         <div className="mx-auto max-w-4xl px-5">
           <DoubleHappinessIcon className="mx-auto h-9 w-9 text-gold-400" />
           <p className="mt-4 font-script text-3xl text-gold-400">
@@ -164,7 +164,7 @@ export function App() {
           </p>
           <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-ivory-200/60">
             <span>Made with</span>
-            <Heart className="h-3.5 w-3.5 fill-crimson-500 text-crimson-500" />
+            <Heart className="h-3.5 w-3.5 fill-sage-400 text-sage-400" />
             <span>for our Big Day</span>
           </p>
         </div>
