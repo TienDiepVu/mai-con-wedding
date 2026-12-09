@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --color-crimson-50: #fef2f2;
+  --color-crimson-100: #fee2e2;
+  --color-crimson-200: #fecaca;
+  --color-crimson-500: #e11d48;
+  --color-crimson-600: #b91c1c;
+  --color-crimson-700: #991b1b;
+  --color-crimson-800: #7f1d1d;
+  --color-crimson-900: #6e0d15;
+  --color-crimson-950: #45060b;
+
+  --color-ivory-50: #fffdf9;
+  --color-ivory-100: #faf3eb;
+  --color-ivory-200: #f3e6d6;
+
+  --color-gold-400: #e2c15a;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b58d26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Họa tiết vân giấy lụa & họa tiết chữ Hỉ tinh tế */
+.bg-silk-pattern {
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(185, 28, 28, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+}
+
+.bg-crimson-velvet {
+  background: radial-gradient(circle at 30% 20%, #b91c1c 0%, #88131d 55%, #5c0810 100%);
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #f3e09d 0%, #d4af37 45%, #fbe8a6 70%, #b58d26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border-subtle {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+/* Custom scrollbar nhẹ nhàng */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf3eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b91c1c;
+  border-radius: 9999px;
+}
