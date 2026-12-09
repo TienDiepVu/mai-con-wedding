@@ -21,21 +21,37 @@ function getGuestNameFromUrl(): string {
   return params.get('guest')?.trim() || '';
 }
 
+function resolveMusicUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith('/')) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+
 export function App() {
   const guestName = useMemo(() => getGuestNameFromUrl(), []);
+  const musicSrc = useMemo(() => resolveMusicUrl(weddingConfig.musicUrl), []);
   const [isCardOpen, setIsCardOpen] = useState(false);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const startMusic = async () => {
-    if (weddingConfig.musicUrl && audioRef.current) {
+    if (musicSrc && !audioFailed && audioRef.current) {
       try {
         await audioRef.current.play();
+        ambientMusicBox.stop();
         setIsPlayingMusic(true);
         return;
-      } catch {
-        // Fallback sang hộp nhạc ambient nếu trình duyệt hoặc file không phát được
+      } catch (err) {
+        // Nếu bị người dùng bấm dừng giữa chừng (AbortError), không chuyển sang nhạc fallback
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        // Chỉ fallback nếu file nhạc không phát được
       }
     }
     ambientMusicBox.start();
@@ -52,7 +68,6 @@ export function App() {
 
   const handleOpenEnvelope = () => {
     setIsCardOpen(true);
-    void startMusic();
   };
 
   const handleToggleMusic = () => {
@@ -71,19 +86,30 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-ivory-50 text-[#2B1B1B] pb-20 sm:pb-0">
-      {weddingConfig.musicUrl && (
-        <audio ref={audioRef} src={weddingConfig.musicUrl} loop preload="auto" />
+      {musicSrc && (
+        <audio
+          ref={audioRef}
+          src={musicSrc}
+          loop
+          preload="auto"
+          onPlay={() => setIsPlayingMusic(true)}
+          onPause={() => setIsPlayingMusic(false)}
+          onEnded={() => setIsPlayingMusic(false)}
+          onError={() => setAudioFailed(true)}
+        />
       )}
 
       <EnvelopeGate
         guestName={guestName}
         isOpen={isCardOpen}
+        onStartMusic={() => void startMusic()}
         onOpen={handleOpenEnvelope}
       />
 
       {isCardOpen && (
         <FloatingControls
           isPlayingMusic={isPlayingMusic}
+          isGiftModalOpen={isGiftModalOpen}
           onToggleMusic={handleToggleMusic}
           onOpenGiftModal={() => setIsGiftModalOpen(true)}
         />

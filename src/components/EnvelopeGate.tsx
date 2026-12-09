@@ -8,15 +8,24 @@ import { weddingConfig } from '../config/weddingConfig';
 interface EnvelopeGateProps {
   guestName: string;
   isOpen: boolean;
+  onStartMusic: () => void;
   onOpen: () => void;
 }
 
-export function EnvelopeGate({ guestName, isOpen, onOpen }: EnvelopeGateProps) {
+export function EnvelopeGate({
+  guestName,
+  isOpen,
+  onStartMusic,
+  onOpen,
+}: EnvelopeGateProps) {
   const [opening, setOpening] = useState(false);
 
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
+
+    // Kích hoạt phát nhạc ngay trong sự kiện click để trình duyệt không chặn autoplay
+    onStartMusic();
 
     // Pháo giấy nhẹ tông đỏ chữ Hỉ & vàng champagne
     confetti({
@@ -39,7 +48,9 @@ export function EnvelopeGate({ guestName, isOpen, onOpen }: EnvelopeGateProps) {
           key="envelope-gate"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.55, ease: 'easeInOut' } }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-crimson-950"
+          className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-crimson-950 ${
+            opening ? 'pointer-events-none' : ''
+          }`}
         >
           {/* Hai cánh thiệp tách đôi */}
           <motion.div

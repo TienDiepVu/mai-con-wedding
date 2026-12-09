@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   CalendarHeart,
@@ -13,22 +14,96 @@ import { weddingConfig } from '../config/weddingConfig';
 
 interface FloatingControlsProps {
   isPlayingMusic: boolean;
+  isGiftModalOpen: boolean;
   onToggleMusic: () => void;
   onOpenGiftModal: () => void;
 }
 
 const navItems = [
-  { href: '#couple', label: 'Cặp đôi', icon: HeartHandshake },
-  { href: '#events', label: 'Lịch trình', icon: CalendarHeart },
-  { href: '#gallery', label: 'Album', icon: Images },
-  { href: '#rsvp', label: 'Tham dự', icon: MessageSquareHeart },
+  { id: 'couple', href: '#couple', label: 'Cặp đôi', icon: HeartHandshake },
+  { id: 'events', href: '#events', label: 'Lịch trình', icon: CalendarHeart },
+  { id: 'gallery', href: '#gallery', label: 'Album', icon: Images },
+  { id: 'rsvp', href: '#rsvp', label: 'Tham dự', icon: MessageSquareHeart },
 ];
 
 export function FloatingControls({
   isPlayingMusic,
+  isGiftModalOpen,
   onToggleMusic,
   onOpenGiftModal,
 }: FloatingControlsProps) {
+  const [activeSection, setActiveSection] = useState<string>('');
+  const manualTargetRef = useRef<string | null>(null);
+  const manualTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const clearManualLock = () => {
+      manualTargetRef.current = null;
+      if (manualTimerRef.current !== null) {
+        window.clearTimeout(manualTimerRef.current);
+        manualTimerRef.current = null;
+      }
+    };
+
+    const updateActiveSection = () => {
+      if (manualTargetRef.current !== null) {
+        const lockedEl = document.getElementById(manualTargetRef.current);
+        if (lockedEl && Math.abs(lockedEl.getBoundingClientRect().top) <= 24) {
+          clearManualLock();
+        } else {
+          return;
+        }
+      }
+
+      const threshold = window.innerHeight * 0.42;
+      let current = '';
+
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          current = item.id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('scrollend', clearManualLock, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('scrollend', clearManualLock);
+      clearManualLock();
+    };
+  }, []);
+
+  const handleScrollToSection = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    href: string,
+  ) => {
+    e.preventDefault();
+    manualTargetRef.current = sectionId;
+    if (manualTimerRef.current !== null) {
+      window.clearTimeout(manualTimerRef.current);
+    }
+    manualTimerRef.current = window.setTimeout(() => {
+      manualTargetRef.current = null;
+      manualTimerRef.current = null;
+    }, 900);
+
+    setActiveSection(sectionId);
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', href);
+    }
+  };
+
   return (
     <>
       {/* Nút điều khiển nhạc nền góc trên phải */}
@@ -64,28 +139,49 @@ export function FloatingControls({
       {/* Thanh điều hướng nổi hiện đại phía dưới */}
       <nav
         aria-label="Điều hướng nhanh"
-        className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-crimson-700/15 bg-ivory-50/92 p-1.5 shadow-[0_12px_40px_rgba(110,13,21,0.18)] backdrop-blur-lg"
+        className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-crimson-700/15 bg-ivory-50/95 p-1.5 shadow-[0_12px_40px_rgba(110,13,21,0.18)] backdrop-blur-lg"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
+          const isActive = !isGiftModalOpen && activeSection === item.id;
           return (
             <a
               key={item.href}
               href={item.href}
-              className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-[#4A2E2E] transition hover:bg-crimson-50 hover:text-crimson-700"
+              onClick={(e) => handleScrollToSection(e, item.id, item.href)}
+              aria-current={isActive ? 'location' : undefined}
+              className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors duration-200 ${
+                isActive
+                  ? 'text-ivory-50'
+                  : 'text-[#4A2E2E] hover:bg-crimson-50 hover:text-crimson-700'
+              }`}
             >
-              <Icon className="h-4 w-4" />
+              {isActive && (
+                <motion.span
+                  layoutId="floating-nav-active-pill"
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 -z-10 rounded-full bg-crimson-600 shadow-sm"
+                />
+              )}
+              <Icon className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline">{item.label}</span>
             </a>
           );
         })}
 
+        <span className="mx-0.5 h-5 w-px shrink-0 bg-crimson-200" aria-hidden="true" />
+
         <button
           type="button"
           onClick={onOpenGiftModal}
-          className="flex items-center gap-1.5 rounded-full bg-crimson-600 px-3.5 py-2 text-xs font-semibold text-ivory-50 shadow-sm transition hover:bg-crimson-700 cursor-pointer"
+          aria-pressed={isGiftModalOpen}
+          className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+            isGiftModalOpen
+              ? 'border-crimson-600 bg-crimson-600 text-ivory-50 shadow-sm'
+              : 'border-crimson-600/25 bg-crimson-50/75 text-crimson-700 hover:bg-crimson-100'
+          }`}
         >
-          <Gift className="h-4 w-4" />
+          <Gift className="h-4 w-4 shrink-0" />
           <span>Mừng cưới</span>
         </button>
       </nav>

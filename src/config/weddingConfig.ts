@@ -12,7 +12,7 @@ export const weddingConfig: WeddingConfig = {
   heroPhotoUrl:
     'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
   // Có thể thay bằng file mp3 trong thư mục public/ (ví dụ: '/music/wedding.mp3')
-  musicUrl: 'music.mp3',
+  musicUrl: '/music.mp3',
   musicTitle: 'Em đồng ý — I Do',
   mapEmbedUrl:
     'https://www.google.com/maps?q=GEM+Center+8+Nguyen+Binh+Khiem+Ho+Chi+Minh&output=embed',
