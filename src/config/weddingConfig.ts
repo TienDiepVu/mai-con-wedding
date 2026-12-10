@@ -5,13 +5,14 @@ import { WeddingConfig } from '../types/wedding';
  * Bạn chỉ cần chỉnh sửa thông tin, đường dẫn ảnh, nhạc và số tài khoản tại đây.
  */
 export const weddingConfig: WeddingConfig = {
+  // Đổi màu chủ đề nhanh tại đây: 'dusty-rose' | 'sage' | 'crimson' | 'emerald' | 'navy' | 'rose-garden'
+  theme: 'rose-garden',
   coupleHeadline: 'Ngọc Hà & Hải Yến',
   weddingDateIso: '2027-01-17T11:30:00+07:00',
   weddingDateDisplay: '17 . 01 . 2027',
-  lunarDateDisplay: 'Ngày 17 tháng 01 năm Đinh Mùi',
+  lunarDateDisplay: 'Ngày 10 tháng 12 năm Bính Ngọ',
   heroPhotoUrl:
-    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
-  // Có thể thay bằng file mp3 trong thư mục public/ (ví dụ: '/music/wedding.mp3')
+    '/images/img-1-hero-hq.jpg',
   musicUrl: '/music.mp3',
   musicTitle: 'Em đồng ý — I Do',
   mapEmbedUrl:
@@ -23,7 +24,7 @@ export const weddingConfig: WeddingConfig = {
     role: '',
     bio: 'Chàng kiến trúc sư thích cà phê sáng, yêu sự chỉn chu và luôn dành sự kiên nhẫn dịu dàng nhất cho cô gái của mình.',
     avatarUrl:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80',
+      '/images/groom-avatar.jpg',
     parents: {
       father: 'Ông Nguyễn Ngọc Huỳnh',
       mother: 'Bà Nguyễn Thị Hường',
@@ -37,7 +38,7 @@ export const weddingConfig: WeddingConfig = {
     role: '',
     bio: 'Cô nàng thiết kế nội thất mê du lịch, thích những buổi chiều nắng nhẹ và tin rằng hạnh phúc đến từ những điều giản dị.',
     avatarUrl:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80',
+      '/images/bride-avatar.jpg',
     parents: {
       father: 'Ông Nguyễn Ngọc Huỳnh',
       mother: 'Bà Nguyễn Thị Hường',
@@ -94,7 +95,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'Tư Gia Nhà Gái',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=128+Phan+Xich+Long+Phu+Nhuan+HCMC',
-      dressCode: ['#4F6D54', '#FAFBF7', '#C9A962'],
+      dressCode: ['#9D535E', '#FFFAF9', '#CFA859'],
     },
     {
       id: 'thanh-hon',
@@ -105,7 +106,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'Tư Gia Nhà Trai',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=45+Nguyen+Thi+Minh+Khai+Quan+3+HCMC',
-      dressCode: ['#4F6D54', '#FAFBF7', '#1F2D24'],
+      dressCode: ['#9D535E', '#FFFAF9', '#2E1F22'],
     },
     {
       id: 'tiec-cuoi',
@@ -116,7 +117,7 @@ export const weddingConfig: WeddingConfig = {
       venueName: 'GEM Center — Sảnh Saltus',
       address: 'thôn An Khoái, xã Nguyễn Du, tỉnh Hưng Yên',
       mapUrl: 'https://maps.google.com/?q=GEM+Center+8+Nguyen+Binh+Khiem+Quan+1+HCMC',
-      dressCode: ['#4F6D54', '#E3E9DC', '#233327'],
+      dressCode: ['#9D535E', '#EEDCDF', '#552730'],
     },
   ],
 

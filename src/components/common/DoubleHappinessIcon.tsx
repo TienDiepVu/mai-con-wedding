@@ -8,7 +8,7 @@ interface DoubleHappinessIconProps {
  * đảm bảo hiển thị sắc nét và đồng nhất trên mọi thiết bị.
  */
 export function DoubleHappinessIcon({
-  className = 'w-12 h-12 text-sage-600',
+  className = 'w-12 h-12 text-primary-600',
   variant = 'plain',
 }: DoubleHappinessIconProps) {
   const glyph = (

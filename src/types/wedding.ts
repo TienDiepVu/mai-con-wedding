@@ -50,7 +50,16 @@ export interface BankAccount {
   transferNote: string;
 }
 
+export type ThemeName =
+  | 'dusty-rose'
+  | 'sage'
+  | 'crimson'
+  | 'emerald'
+  | 'navy'
+  | 'rose-garden';
+
 export interface WeddingConfig {
+  theme: ThemeName;
   coupleHeadline: string;
   weddingDateIso: string;
   weddingDateDisplay: string;

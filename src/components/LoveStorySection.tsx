@@ -12,7 +12,7 @@ export function LoveStorySection() {
           subtitle="Từ cuộc trò chuyện tình cờ đến lời hứa trăm năm — từng cột mốc đều là kỷ niệm vô giá."
         />
 
-        <div className="relative space-y-10 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-0.5 before:bg-sage-200 md:before:left-1/2 md:before:-translate-x-1/2">
+        <div className="relative space-y-10 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-0.5 before:bg-primary-200 md:before:left-1/2 md:before:-translate-x-1/2">
           {weddingConfig.loveStory.map((item, idx) => {
             const isEven = idx % 2 === 0;
             return (
@@ -26,11 +26,11 @@ export function LoveStorySection() {
                   isEven ? 'md:flex-row' : 'md:flex-row-reverse'
                 }`}
               >
-                {/* Chấm tròn xanh sage trên trục thời gian */}
-                <span className="absolute top-6 left-4 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-ivory-50 bg-sage-600 shadow md:top-1/2 md:left-1/2 md:-translate-y-1/2" />
+                {/* Chấm tròn màu chủ đạo trên trục thời gian */}
+                <span className="absolute top-6 left-4 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-surface-50 bg-primary-600 shadow md:top-1/2 md:left-1/2 md:-translate-y-1/2" />
 
                 <div className="md:w-1/2">
-                  <div className="overflow-hidden rounded-3xl border border-sage-600/12 bg-white p-2 shadow-sm">
+                  <div className="overflow-hidden rounded-3xl border border-primary-600/12 bg-white p-2 shadow-sm">
                     <img
                       src={item.imageUrl}
                       alt={item.title}
@@ -41,13 +41,13 @@ export function LoveStorySection() {
                 </div>
 
                 <div className={`md:w-1/2 ${isEven ? 'md:text-left' : 'md:text-right'}`}>
-                  <span className="inline-block rounded-full bg-sage-50 px-3.5 py-1 text-xs font-semibold tracking-wider text-sage-700 uppercase">
+                  <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-semibold tracking-wider text-primary-700 uppercase">
                     {item.date}
                   </span>
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#1F2D24] sm:text-3xl">
+                  <h3 className="mt-3 font-display text-2xl font-semibold text-ink-900 sm:text-3xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#526358]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-500">
                     {item.description}
                   </p>
                 </div>

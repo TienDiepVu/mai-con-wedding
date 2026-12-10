@@ -52,7 +52,7 @@ export function GallerySection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className={`group relative overflow-hidden rounded-3xl border border-sage-600/12 bg-white shadow-sm cursor-pointer ${spanClass}`}
+                className={`group relative overflow-hidden rounded-3xl border border-primary-600/12 bg-white shadow-sm cursor-pointer ${spanClass}`}
               >
                 <img
                   src={photo.url}
@@ -60,10 +60,10 @@ export function GallerySection() {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-sage-950/70 via-transparent to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
-                  <div className="flex w-full items-center justify-between gap-2 text-left text-xs text-ivory-50">
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-primary-950/70 via-transparent to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <div className="flex w-full items-center justify-between gap-2 text-left text-xs text-surface-50">
                     <span className="line-clamp-2 font-medium">{photo.caption}</span>
-                    <Expand className="h-4 w-4 shrink-0 text-gold-400" />
+                    <Expand className="h-4 w-4 shrink-0 text-accent-400" />
                   </div>
                 </div>
               </motion.button>
@@ -86,7 +86,7 @@ export function GallerySection() {
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="Đóng ảnh"
-              className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-sage-600 cursor-pointer"
+              className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-primary-600 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -98,7 +98,7 @@ export function GallerySection() {
                 setActiveIndex((activeIndex - 1 + photos.length) % photos.length);
               }}
               aria-label="Ảnh trước"
-              className="absolute left-3 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-sage-600 sm:left-6 cursor-pointer"
+              className="absolute left-3 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-primary-600 sm:left-6 cursor-pointer"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -109,16 +109,16 @@ export function GallerySection() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-4xl overflow-hidden rounded-2xl bg-sage-950 shadow-2xl"
+              className="max-h-[85vh] max-w-4xl overflow-hidden rounded-2xl bg-primary-950 shadow-2xl"
             >
               <img
                 src={photos[activeIndex].url}
                 alt={photos[activeIndex].caption}
                 className="max-h-[75vh] w-full object-contain"
               />
-              <div className="flex items-center justify-between px-5 py-3 text-xs text-ivory-200 sm:text-sm">
+              <div className="flex items-center justify-between px-5 py-3 text-xs text-surface-200 sm:text-sm">
                 <span>{photos[activeIndex].caption}</span>
-                <span className="text-gold-400">
+                <span className="text-accent-400">
                   {activeIndex + 1} / {photos.length}
                 </span>
               </div>
@@ -131,7 +131,7 @@ export function GallerySection() {
                 setActiveIndex((activeIndex + 1) % photos.length);
               }}
               aria-label="Ảnh tiếp theo"
-              className="absolute right-3 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-sage-600 sm:right-6 cursor-pointer"
+              className="absolute right-3 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-primary-600 sm:right-6 cursor-pointer"
             >
               <ChevronRight className="h-6 w-6" />
             </button>

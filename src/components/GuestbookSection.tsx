@@ -69,16 +69,16 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
           <div className="lg:col-span-5">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-sage-600/15 bg-white p-6 shadow-sm"
+              className="rounded-3xl border border-primary-600/15 bg-white p-6 shadow-sm"
             >
-              <div className="mb-4 flex items-center gap-2 text-sm font-bold text-sage-700">
+              <div className="mb-4 flex items-center gap-2 text-sm font-bold text-primary-700">
                 <MessageSquarePlus className="h-4 w-4" />
                 <span>Viết lời chúc tới đôi uyên ương</span>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#334439]">
+                  <label className="mb-1 block text-xs font-semibold text-ink-700">
                     Tên của bạn *
                   </label>
                   <input
@@ -87,12 +87,12 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="Nhập tên của bạn"
-                    className="w-full rounded-2xl border border-sage-600/20 px-4 py-2.5 text-sm outline-none focus:border-sage-600"
+                    className="w-full rounded-2xl border border-primary-600/20 px-4 py-2.5 text-sm outline-none focus:border-primary-600"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#334439]">
+                  <label className="mb-1 block text-xs font-semibold text-ink-700">
                     Bạn là gì của dâu/rể?
                   </label>
                   <input
@@ -100,12 +100,12 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                     value={relation}
                     onChange={(e) => setRelation(e.target.value)}
                     placeholder="Ví dụ: Bạn cấp 3, Đồng nghiệp, Họ hàng..."
-                    className="w-full rounded-2xl border border-sage-600/20 px-4 py-2.5 text-sm outline-none focus:border-sage-600"
+                    className="w-full rounded-2xl border border-primary-600/20 px-4 py-2.5 text-sm outline-none focus:border-primary-600"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#334439]">
+                  <label className="mb-1 block text-xs font-semibold text-ink-700">
                     Lời chúc *
                   </label>
                   <textarea
@@ -114,13 +114,13 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Gửi lời chúc ngọt ngào nhất..."
-                    className="w-full rounded-2xl border border-sage-600/20 px-4 py-2.5 text-sm outline-none focus:border-sage-600"
+                    className="w-full rounded-2xl border border-primary-600/20 px-4 py-2.5 text-sm outline-none focus:border-primary-600"
                   />
                 </div>
 
                 {/* Gợi ý lời chúc nhanh */}
                 <div>
-                  <p className="mb-2 flex items-center gap-1 text-[11px] font-semibold text-sage-700 uppercase">
+                  <p className="mb-2 flex items-center gap-1 text-[11px] font-semibold text-primary-700 uppercase">
                     <Sparkles className="h-3 w-3" />
                     <span>Gợi ý chọn nhanh</span>
                   </p>
@@ -130,7 +130,7 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                         key={idx}
                         type="button"
                         onClick={() => setMessage(text)}
-                        className="rounded-xl border border-sage-100 bg-sage-50/70 px-2.5 py-1.5 text-left text-[11px] text-[#435449] transition hover:border-sage-400 hover:bg-sage-100 cursor-pointer"
+                        className="rounded-xl border border-primary-100 bg-primary-50/70 px-2.5 py-1.5 text-left text-[11px] text-ink-700 transition hover:border-primary-400 hover:bg-primary-100 cursor-pointer"
                       >
                         {text}
                       </button>
@@ -145,12 +145,12 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                 <button
                   type="submit"
                   disabled={sending}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-sage-600 py-3 text-xs font-bold tracking-wider text-ivory-50 uppercase shadow transition hover:bg-sage-700 disabled:opacity-60 cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-primary-600 py-3 text-xs font-bold tracking-wider text-surface-50 uppercase shadow transition hover:bg-primary-700 disabled:opacity-60 cursor-pointer"
                 >
                   {sending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Heart className="h-4 w-4 fill-gold-400 text-gold-400" />
+                    <Heart className="h-4 w-4 fill-accent-400 text-accent-400" />
                   )}
                   <span>{sending ? 'Đang gửi...' : 'Gửi Lời Chúc'}</span>
                 </button>
@@ -161,8 +161,8 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
           {/* Tường hiển thị lời chúc */}
           <div className="lg:col-span-7">
             {loading ? (
-              <div className="flex h-52 items-center justify-center rounded-3xl border border-sage-100 bg-white">
-                <Loader2 className="h-6 w-6 animate-spin text-sage-600" />
+              <div className="flex h-52 items-center justify-center rounded-3xl border border-primary-100 bg-white">
+                <Loader2 className="h-6 w-6 animate-spin text-primary-600" />
               </div>
             ) : (
               <div className="grid max-h-[540px] gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
@@ -172,19 +172,19 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
-                    className="flex flex-col justify-between rounded-3xl border border-sage-600/12 bg-white p-5 shadow-sm"
+                    className="flex flex-col justify-between rounded-3xl border border-primary-600/12 bg-white p-5 shadow-sm"
                   >
-                    <p className="text-sm leading-relaxed text-[#2D3C32]">
+                    <p className="text-sm leading-relaxed text-ink-700">
                       “{wish.message}”
                     </p>
-                    <div className="mt-4 flex items-center justify-between border-t border-ivory-200 pt-3">
+                    <div className="mt-4 flex items-center justify-between border-t border-surface-200 pt-3">
                       <div>
-                        <p className="text-sm font-bold text-sage-700">
+                        <p className="text-sm font-bold text-primary-700">
                           {wish.authorName}
                         </p>
-                        <p className="text-[11px] text-[#64756A]">{wish.relation}</p>
+                        <p className="text-[11px] text-ink-500">{wish.relation}</p>
                       </div>
-                      <Heart className="h-4 w-4 fill-sage-500/20 text-sage-600" />
+                      <Heart className="h-4 w-4 fill-primary-500/20 text-primary-600" />
                     </div>
                   </motion.article>
                 ))}

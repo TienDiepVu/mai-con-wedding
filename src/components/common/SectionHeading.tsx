@@ -24,26 +24,26 @@ export function SectionHeading({
     >
       <div className="mb-3 flex items-center justify-center gap-3">
         <span
-          className={`h-px w-8 ${light ? 'bg-gold-400/50' : 'bg-sage-600/30'}`}
+          className={`h-px w-8 ${light ? 'bg-accent-400/50' : 'bg-primary-600/30'}`}
         />
         <DoubleHappinessIcon
-          className={`h-5 w-5 ${light ? 'text-gold-400' : 'text-sage-600'}`}
+          className={`h-5 w-5 ${light ? 'text-accent-400' : 'text-primary-600'}`}
         />
         <span
-          className={`h-px w-8 ${light ? 'bg-gold-400/50' : 'bg-sage-600/30'}`}
+          className={`h-px w-8 ${light ? 'bg-accent-400/50' : 'bg-primary-600/30'}`}
         />
       </div>
 
       <p
         className={`text-xs font-semibold tracking-[0.26em] uppercase ${
-          light ? 'text-gold-400' : 'text-sage-600'
+          light ? 'text-accent-400' : 'text-primary-600'
         }`}
       >
         {eyebrow}
       </p>
       <h2
         className={`mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl ${
-          light ? 'text-ivory-50' : 'text-[#1F2D24]'
+          light ? 'text-surface-50' : 'text-ink-900'
         }`}
       >
         {title}
@@ -51,7 +51,7 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={`mt-3 text-sm leading-relaxed sm:text-base ${
-            light ? 'text-ivory-200/85' : 'text-[#526358]'
+            light ? 'text-surface-200/85' : 'text-ink-500'
           }`}
         >
           {subtitle}

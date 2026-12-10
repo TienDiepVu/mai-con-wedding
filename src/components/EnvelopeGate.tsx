@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { Heart, Sparkles } from 'lucide-react';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
 import { weddingConfig } from '../config/weddingConfig';
+import { themePresets } from '../config/themePresets';
 
 interface EnvelopeGateProps {
   guestName: string;
@@ -27,12 +28,12 @@ export function EnvelopeGate({
     // Kích hoạt phát nhạc ngay trong sự kiện click để trình duyệt không chặn autoplay
     onStartMusic();
 
-    // Pháo giấy nhẹ tông xanh sage & vàng champagne
+    // Pháo giấy theo màu chủ đề hiện tại
     confetti({
       particleCount: 70,
       spread: 80,
       origin: { y: 0.55 },
-      colors: ['#4F6D54', '#6B8E73', '#C9A962', '#FAFBF7'],
+      colors: themePresets[weddingConfig.theme].confettiColors,
     });
 
     // Đợi cánh cửa tách ra một nhịp trước khi nhả giao diện chính
@@ -48,7 +49,7 @@ export function EnvelopeGate({
           key="envelope-gate"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.55, ease: 'easeInOut' } }}
-          className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-sage-950 ${
+          className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-glass-garden ${
             opening ? 'pointer-events-none' : ''
           }`}
         >
@@ -56,21 +57,21 @@ export function EnvelopeGate({
           <motion.div
             animate={opening ? { x: '-102%' } : { x: '0%' }}
             transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-            className="absolute inset-y-0 left-0 w-1/2 bg-sage-velvet border-r border-gold-500/30 shadow-2xl"
+            className="absolute inset-y-0 left-0 w-1/2 bg-glass-garden border-r border-accent-500/40 shadow-2xl"
           />
           <motion.div
             animate={opening ? { x: '102%' } : { x: '0%' }}
             transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-            className="absolute inset-y-0 right-0 w-1/2 bg-sage-velvet border-l border-gold-500/30 shadow-2xl"
+            className="absolute inset-y-0 right-0 w-1/2 bg-glass-garden border-l border-accent-500/40 shadow-2xl"
           />
 
-          {/* Khung viền vàng mảnh trang trí */}
+          {/* Khung viền mảnh trang trí */}
           <motion.div
             animate={opening ? { opacity: 0, scale: 1.06 } : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="relative z-10 mx-4 flex w-full max-w-md flex-col items-center rounded-3xl border border-gold-500/40 bg-sage-900/75 px-7 py-10 text-center text-ivory-50 shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            className="relative z-10 mx-4 flex w-full max-w-md flex-col items-center rounded-3xl border border-accent-500/60 bg-white/85 px-7 py-10 text-center text-ink-900 shadow-[0_25px_80px_rgba(33,68,91,0.18)] backdrop-blur-md"
           >
-            <div className="mb-3 flex items-center gap-2 text-xs font-medium tracking-[0.28em] text-gold-400 uppercase">
+            <div className="mb-3 flex items-center gap-2 text-xs font-medium tracking-[0.28em] text-accent-600 uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Thiệp Mời Thành Hôn</span>
               <Sparkles className="h-3.5 w-3.5" />
@@ -80,23 +81,23 @@ export function EnvelopeGate({
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="my-4 flex h-24 w-24 items-center justify-center rounded-full border border-gold-500/60 bg-sage-950/60 shadow-inner"
+              className="my-4 flex h-24 w-24 items-center justify-center rounded-full border border-accent-500/60 bg-primary-50 shadow-inner"
             >
-              <DoubleHappinessIcon className="h-14 w-14 text-gold-400" variant="plain" />
+              <DoubleHappinessIcon className="h-14 w-14 text-accent-600" variant="plain" />
             </motion.div>
 
-            <h1 className="font-display text-4xl font-semibold tracking-wide text-ivory-50 sm:text-5xl">
+            <h1 className="font-script text-5xl font-semibold tracking-wide text-primary-700 sm:text-6xl">
               {weddingConfig.coupleHeadline}
             </h1>
-            <p className="mt-2 text-sm tracking-[0.25em] text-gold-400/90">
+            <p             className="mt-2 text-sm tracking-[0.25em] text-primary-700">
               {weddingConfig.weddingDateDisplay}
             </p>
 
-            <div className="my-6 w-full border-t border-gold-500/25 pt-5">
-              <p className="text-xs tracking-[0.18em] text-ivory-200/80 uppercase">
+            <div className="my-6 w-full border-t border-accent-500/25 pt-5">
+              <p className="text-xs tracking-[0.18em] text-ink-500 uppercase">
                 Trân trọng kính mời
               </p>
-              <p className="mt-1.5 font-script text-3xl text-gold-400">
+              <p className="mt-1.5 font-script text-3xl text-accent-600">
                 {guestName || 'Quý Khách & Gia Đình'}
               </p>
             </div>
@@ -106,13 +107,13 @@ export function EnvelopeGate({
               onClick={handleOpen}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="group relative inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 px-8 py-3.5 text-sm font-bold tracking-wider text-sage-950 uppercase shadow-lg shadow-black/25 transition hover:brightness-105 cursor-pointer"
+              className="group relative inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-accent-500 via-accent-400 to-accent-500 px-8 py-3.5 text-sm font-bold tracking-wider text-primary-950 uppercase shadow-lg shadow-primary-900/15 transition hover:brightness-105 cursor-pointer"
             >
-              <Heart className="h-4 w-4 fill-sage-700 text-sage-700 transition-transform group-hover:scale-110" />
+              <Heart className="h-4 w-4 fill-primary-700 text-primary-700 transition-transform group-hover:scale-110" />
               <span>Mở Thiệp Cưới</span>
             </motion.button>
 
-            <p className="mt-4 text-[11px] text-ivory-200/60">
+            <p className="mt-4 text-[11px] text-ink-500">
               Chạm để mở thiệp và thưởng thức giai điệu hạnh phúc
             </p>
           </motion.div>
