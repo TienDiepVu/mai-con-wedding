@@ -34,7 +34,7 @@ export function LoveStorySection() {
                     <img
                       src={item.imageUrl}
                       alt={item.title}
-                      className="aspect-[16/10] w-full rounded-2xl object-cover transition duration-500 hover:scale-[1.03]"
+                      className="aspect-[3/4] w-full rounded-2xl object-cover transition duration-500 hover:scale-[1.03]"
                       loading="lazy"
                     />
                   </div>

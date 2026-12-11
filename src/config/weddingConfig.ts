@@ -23,7 +23,7 @@ export const weddingConfig: WeddingConfig = {
     fullName: 'Nguyễn Ngọc Hà',
     shortName: 'Ngọc Hà',
     role: 'Út Nam',
-    bio: 'Chàng kiến trúc sư thích cà phê sáng, yêu sự chỉn chu và luôn dành sự kiên nhẫn dịu dàng nhất cho cô gái của mình.',
+    bio: 'Chàng trai kinh tế thích cà phê sáng, yêu sự chỉn chu và luôn dành sự kiên nhẫn dịu dàng nhất cho cô gái của mình.',
     avatarUrl:
       '/images/groom-avatar-raised.jpg',
     parents: {
@@ -37,7 +37,7 @@ export const weddingConfig: WeddingConfig = {
     fullName: 'Bùi Thị Hải Yến',
     shortName: 'Hải Yến',
     role: 'Trưởng Nữ',
-    bio: 'Cô nàng thiết kế nội thất mê du lịch, thích những buổi chiều nắng nhẹ và tin rằng hạnh phúc đến từ những điều giản dị.',
+    bio: 'Cô nàng y tế mê du lịch, thích những buổi chiều nắng nhẹ và tin rằng hạnh phúc đến từ những điều giản dị.',
     avatarUrl:
       '/images/bride-avatar-optimized.jpg?v=5',
     parents: {
@@ -54,8 +54,7 @@ export const weddingConfig: WeddingConfig = {
       title: 'Lần Đầu Gặp Gỡ',
       description:
         'Một buổi chiều mưa Sài Gòn tại quán cà phê nhỏ trên đường Tú Xương, hai người vô tình chung bàn và câu chuyện cứ thế kéo dài đến tối muộn.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/story-1-optimized.jpg',
     },
     {
       id: 'first-trip',
@@ -63,8 +62,7 @@ export const weddingConfig: WeddingConfig = {
       title: 'Chuyến Đi Đà Lạt Đầu Tiên',
       description:
         'Cùng nhau đón bình minh trên đồi thông, chia sẻ từng ly sữa đậu nành nóng và nhận ra sự đồng điệu kỳ lạ trong từng khoảnh khắc.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/story-2-optimized.jpg',
     },
     {
       id: 'proposal',
@@ -72,8 +70,7 @@ export const weddingConfig: WeddingConfig = {
       title: 'Lời Cầu Hôn Dưới Ánh Hoàng Hôn',
       description:
         'Trên bãi biển Phú Quốc lộng gió, chiếc nhẫn nhỏ được trao cùng câu hỏi giản đơn nhất — và câu trả lời là cái gật đầu rạng rỡ nhất.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/story-3-optimized.jpg',
     },
     {
       id: 'wedding-day',
@@ -81,8 +78,7 @@ export const weddingConfig: WeddingConfig = {
       title: 'Về Chung Một Nhà',
       description:
         'Từ hôm nay, hai chữ "của anh" và "của em" chính thức hợp lại thành "của chúng mình" dưới sự chúc phúc của gia đình và bạn bè thân yêu.',
-      imageUrl:
-        'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/story-4-optimized.jpg',
     },
   ],
 

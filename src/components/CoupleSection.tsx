@@ -31,7 +31,7 @@ function PersonCard({
             />
           </div>
           {person.role && (
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-primary-600 px-4 py-1 text-[11px] font-semibold tracking-widest text-surface-50 uppercase shadow">
+            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary-600 px-4 py-1 text-[11px] font-semibold tracking-widest text-surface-50 uppercase shadow">
               {person.role}
             </span>
           )}
