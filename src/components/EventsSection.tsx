@@ -86,7 +86,7 @@ export function EventsSection() {
           className="mt-10 overflow-hidden rounded-3xl border border-primary-600/15 bg-white p-2 shadow-sm"
         >
           <iframe
-            title="Bản đồ địa điểm tiệc cưới GEM Center"
+            title="Bản đồ địa điểm Lễ Vu Quy"
             src={weddingConfig.mapEmbedUrl}
             className="h-72 w-full rounded-2xl sm:h-80"
             loading="lazy"

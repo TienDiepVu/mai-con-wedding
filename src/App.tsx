@@ -34,6 +34,7 @@ function resolveMusicUrl(rawUrl: string): string {
 export function App() {
   const guestName = useMemo(() => getGuestNameFromUrl(), []);
   const musicSrc = useMemo(() => resolveMusicUrl(weddingConfig.musicUrl), []);
+  const musicEnabled = weddingConfig.musicEnabled;
   const [isCardOpen, setIsCardOpen] = useState(false);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
@@ -41,6 +42,8 @@ export function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const startMusic = async () => {
+    if (!musicEnabled) return;
+
     if (musicSrc && !audioFailed && audioRef.current) {
       try {
         await audioRef.current.play();
@@ -80,10 +83,6 @@ export function App() {
   };
 
   useEffect(() => {
-    document.documentElement.dataset.theme = weddingConfig.theme;
-  }, []);
-
-  useEffect(() => {
     return () => {
       ambientMusicBox.stop();
     };
@@ -91,7 +90,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-surface-50 text-ink-900 pb-20 sm:pb-0">
-      {musicSrc && (
+      {musicEnabled && musicSrc && (
         <audio
           ref={audioRef}
           src={musicSrc}
@@ -114,6 +113,7 @@ export function App() {
       {isCardOpen && (
         <FloatingControls
           isPlayingMusic={isPlayingMusic}
+          musicEnabled={musicEnabled}
           isGiftModalOpen={isGiftModalOpen}
           onToggleMusic={handleToggleMusic}
           onOpenGiftModal={() => setIsGiftModalOpen(true)}

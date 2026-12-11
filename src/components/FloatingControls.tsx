@@ -14,6 +14,7 @@ import { weddingConfig } from '../config/weddingConfig';
 
 interface FloatingControlsProps {
   isPlayingMusic: boolean;
+  musicEnabled: boolean;
   isGiftModalOpen: boolean;
   onToggleMusic: () => void;
   onOpenGiftModal: () => void;
@@ -28,6 +29,7 @@ const navItems = [
 
 export function FloatingControls({
   isPlayingMusic,
+  musicEnabled,
   isGiftModalOpen,
   onToggleMusic,
   onOpenGiftModal,
@@ -107,34 +109,36 @@ export function FloatingControls({
   return (
     <>
       {/* Nút điều khiển nhạc nền góc trên phải */}
-      <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onToggleMusic}
-          title={weddingConfig.musicTitle}
-          className="group flex items-center gap-2.5 rounded-full border border-primary-600/20 bg-surface-50/90 px-3.5 py-2 text-xs font-semibold text-primary-800 shadow-lg backdrop-blur-md transition hover:border-primary-600/40 hover:bg-white cursor-pointer"
-        >
-          <motion.span
-            animate={isPlayingMusic ? { rotate: 360 } : { rotate: 0 }}
-            transition={
-              isPlayingMusic
-                ? { repeat: Infinity, duration: 4, ease: 'linear' }
-                : { duration: 0.3 }
-            }
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-600 text-surface-50"
+      {musicEnabled && (
+        <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleMusic}
+            title={weddingConfig.musicTitle}
+            className="group flex items-center gap-2.5 rounded-full border border-primary-600/20 bg-surface-50/90 px-3.5 py-2 text-xs font-semibold text-primary-800 shadow-lg backdrop-blur-md transition hover:border-primary-600/40 hover:bg-white cursor-pointer"
           >
-            <Disc3 className="h-4 w-4" />
-          </motion.span>
-          <span className="hidden max-w-[140px] truncate sm:inline">
-            {isPlayingMusic ? 'Đang phát nhạc' : 'Bật nhạc nền'}
-          </span>
-          {isPlayingMusic ? (
-            <Pause className="h-3.5 w-3.5 text-primary-600" />
-          ) : (
-            <Play className="h-3.5 w-3.5 text-primary-600" />
-          )}
-        </button>
-      </div>
+            <motion.span
+              animate={isPlayingMusic ? { rotate: 360 } : { rotate: 0 }}
+              transition={
+                isPlayingMusic
+                  ? { repeat: Infinity, duration: 4, ease: 'linear' }
+                  : { duration: 0.3 }
+              }
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-600 text-surface-50"
+            >
+              <Disc3 className="h-4 w-4" />
+            </motion.span>
+            <span className="hidden max-w-[140px] truncate sm:inline">
+              {isPlayingMusic ? 'Đang phát nhạc' : 'Bật nhạc nền'}
+            </span>
+            {isPlayingMusic ? (
+              <Pause className="h-3.5 w-3.5 text-primary-600" />
+            ) : (
+              <Play className="h-3.5 w-3.5 text-primary-600" />
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Thanh điều hướng nổi hiện đại phía dưới */}
       <nav

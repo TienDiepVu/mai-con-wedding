@@ -65,6 +65,7 @@ export interface WeddingConfig {
   weddingDateDisplay: string;
   lunarDateDisplay: string;
   heroPhotoUrl: string;
+  musicEnabled: boolean;
   musicUrl: string;
   musicTitle: string;
   mapEmbedUrl: string;

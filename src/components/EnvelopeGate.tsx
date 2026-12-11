@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Heart, Sparkles } from 'lucide-react';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
@@ -20,6 +20,7 @@ export function EnvelopeGate({
   onOpen,
 }: EnvelopeGateProps) {
   const [opening, setOpening] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const handleOpen = () => {
     if (opening) return;
@@ -86,7 +87,7 @@ export function EnvelopeGate({
               <DoubleHappinessIcon className="h-14 w-14 text-accent-600" variant="plain" />
             </motion.div>
 
-            <h1 className="font-script text-5xl font-semibold tracking-wide text-primary-700 sm:text-6xl">
+            <h1 className="whitespace-nowrap font-script text-3xl font-semibold tracking-wide text-primary-700 sm:text-5xl">
               {weddingConfig.coupleHeadline}
             </h1>
             <p             className="mt-2 text-sm tracking-[0.25em] text-primary-700">
@@ -105,6 +106,16 @@ export function EnvelopeGate({
             <motion.button
               type="button"
               onClick={handleOpen}
+              animate={
+                shouldReduceMotion
+                  ? undefined
+                  : { scale: [1, 1.04, 1], boxShadow: [
+                      '0 10px 24px rgba(89, 39, 48, 0.12)',
+                      '0 12px 30px rgba(167, 70, 102, 0.28)',
+                      '0 10px 24px rgba(89, 39, 48, 0.12)',
+                    ] }
+              }
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               className="group relative inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-accent-500 via-accent-400 to-accent-500 px-8 py-3.5 text-sm font-bold tracking-wider text-primary-950 uppercase shadow-lg shadow-primary-900/15 transition hover:brightness-105 cursor-pointer"
@@ -116,6 +127,7 @@ export function EnvelopeGate({
             <p className="mt-4 text-[11px] text-ink-500">
               Chạm để mở thiệp và thưởng thức giai điệu hạnh phúc
             </p>
+
           </motion.div>
         </motion.div>
       )}

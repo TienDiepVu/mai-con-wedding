@@ -57,7 +57,7 @@ export function GallerySection() {
                 <img
                   src={photo.url}
                   alt={photo.caption}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 flex items-end bg-gradient-to-t from-primary-950/70 via-transparent to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">

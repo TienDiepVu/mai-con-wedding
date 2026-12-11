@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, CalendarHeart, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, CalendarHeart, Heart, MapPin } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
 
@@ -8,6 +8,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ guestName }: HeroSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative overflow-hidden bg-silk-pattern text-ink-900">
       {/* Chữ Song Hỉ watermark khổ lớn phía sau tạo điểm nhấn hiện đại */}
@@ -28,12 +30,16 @@ export function HeroSection({ guestName }: HeroSectionProps) {
             <span>Save The Date • Lễ Thành Hôn</span>
           </div>
 
-          <h1 className="mt-6 font-script text-5xl leading-[1.08] font-semibold tracking-tight text-primary-700 sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 flex items-center whitespace-nowrap font-script text-4xl leading-[1.08] font-semibold tracking-tight text-primary-700 sm:text-6xl lg:text-7xl">
             {weddingConfig.groom.shortName}
-            <span className="mx-3 inline-block text-4xl text-accent-600 sm:text-5xl">
-              &amp;
-            </span>
-            <br className="hidden sm:block" />
+            <motion.span
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { scale: [1, 1.18, 1] }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+              className="mx-1 inline-flex text-accent-600 sm:mx-3"
+            >
+              <Heart className="h-6 w-6 fill-current sm:h-9 sm:w-9" />
+            </motion.span>
             {weddingConfig.bride.shortName}
           </h1>
 
