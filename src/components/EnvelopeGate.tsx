@@ -100,7 +100,7 @@ export function EnvelopeGate({
               <p className="text-xs tracking-[0.18em] text-ink-500 uppercase">
                 Trân trọng kính mời
               </p>
-              <p className="mt-1.5 font-script text-3xl text-accent-600">
+              <p className="mt-1.5 font-script text-2xl text-accent-600 sm:text-3xl">
                 {guestName || 'Quý Khách & Gia Đình'}
               </p>
             </div>
