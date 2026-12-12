@@ -12,9 +12,9 @@ import { LoveStorySection } from './components/LoveStorySection';
 import { EventsSection } from './components/EventsSection';
 import { GallerySection } from './components/GallerySection';
 import { RsvpSection } from './components/RsvpSection';
-import { GuestbookSection } from './components/GuestbookSection';
 import { GiftModal } from './components/GiftModal';
 import { DoubleHappinessIcon } from './components/common/DoubleHappinessIcon';
+import { getCoupleHeadline, getInvitationSide } from './utils/invitationVariant';
 
 function getGuestNameFromUrl(): string {
   if (typeof window === 'undefined') return '';
@@ -33,6 +33,10 @@ function resolveMusicUrl(rawUrl: string): string {
 
 export function App() {
   const guestName = useMemo(() => getGuestNameFromUrl(), []);
+  const coupleHeadline = useMemo(
+    () => getCoupleHeadline(getInvitationSide()),
+    [],
+  );
   const musicSrc = useMemo(() => resolveMusicUrl(weddingConfig.musicUrl), []);
   const musicEnabled = weddingConfig.musicEnabled;
   const [isCardOpen, setIsCardOpen] = useState(false);
@@ -114,9 +118,7 @@ export function App() {
         <FloatingControls
           isPlayingMusic={isPlayingMusic}
           musicEnabled={musicEnabled}
-          isGiftModalOpen={isGiftModalOpen}
           onToggleMusic={handleToggleMusic}
-          onOpenGiftModal={() => setIsGiftModalOpen(true)}
         />
       )}
 
@@ -128,10 +130,9 @@ export function App() {
         <EventsSection />
         <GallerySection />
         <RsvpSection initialGuestName={guestName} />
-        <GuestbookSection initialGuestName={guestName} />
 
         {/* Banner lời mời gửi quà mừng cưới */}
-        <section className="bg-frosted-rose py-14 text-center">
+        <section className="bg-frosted-rose py-10 text-center sm:py-14">
           <div className="mx-auto max-w-xl px-5">
             <DoubleHappinessIcon
               className="mx-auto h-11 w-11 text-primary-600"
@@ -197,7 +198,7 @@ export function App() {
             Thank You!
           </p>
           <p className="mt-2 font-script text-3xl text-primary-200">
-            {weddingConfig.coupleHeadline}
+            {coupleHeadline}
           </p>
           <p className="mt-1 text-xs tracking-[0.2em] text-surface-200/70 uppercase">
             {weddingConfig.weddingDateDisplay}

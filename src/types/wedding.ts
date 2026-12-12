@@ -84,6 +84,7 @@ export type AttendanceStatus = 'attending' | 'declined';
 export interface RsvpSubmission {
   id?: string;
   guestName: string;
+  invitationSide: 'bride' | 'groom';
   phone: string;
   status: AttendanceStatus;
   guestCount: number;
@@ -100,4 +101,4 @@ export interface WeddingWish {
   createdAt: string;
 }
 
-export type StorageProvider = 'supabase' | 'sheets' | 'local';
+export type StorageProvider = 'sheets' | 'local';

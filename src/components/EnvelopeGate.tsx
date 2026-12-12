@@ -5,6 +5,7 @@ import { Heart, Sparkles } from 'lucide-react';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
 import { weddingConfig } from '../config/weddingConfig';
 import { themePresets } from '../config/themePresets';
+import { getCoupleHeadline, getInvitationSide } from '../utils/invitationVariant';
 
 interface EnvelopeGateProps {
   guestName: string;
@@ -21,6 +22,7 @@ export function EnvelopeGate({
 }: EnvelopeGateProps) {
   const [opening, setOpening] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const coupleHeadline = getCoupleHeadline(getInvitationSide());
 
   const handleOpen = () => {
     if (opening) return;
@@ -88,7 +90,7 @@ export function EnvelopeGate({
             </motion.div>
 
             <h1 className="whitespace-nowrap font-script text-3xl font-semibold tracking-wide text-primary-700 sm:text-5xl">
-              {weddingConfig.coupleHeadline}
+              {coupleHeadline}
             </h1>
             <p             className="mt-2 text-sm tracking-[0.25em] text-primary-700">
               {weddingConfig.weddingDateDisplay}

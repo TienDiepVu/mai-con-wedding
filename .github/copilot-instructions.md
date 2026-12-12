@@ -2,15 +2,15 @@
 
 ## Project overview
 
-This is a single-page Vietnamese wedding invitation built with React 19, Vite 6, TypeScript, Tailwind CSS 4, Framer Motion, Supabase JS, and `canvas-confetti`. The app is assembled in `src/App.tsx`; `src/main.tsx` only mounts it in React StrictMode and loads `src/index.css`.
+This is a single-page Vietnamese wedding invitation built with React 19, Vite 6, TypeScript, Tailwind CSS 4, Framer Motion, and `canvas-confetti`. The app is assembled in `src/App.tsx`; `src/main.tsx` only mounts it in React StrictMode and loads `src/index.css`.
 
 The repository has three main data paths:
 
 - `src/config/weddingConfig.ts` is the central typed content source for couple details, dates, events, gallery, bank accounts, wish suggestions, and seed wishes.
-- `src/services/weddingStorage.ts` chooses among Supabase, Google Sheets, and browser `localStorage` storage for RSVPs and guest wishes.
+- `src/services/weddingStorage.ts` chooses between Google Sheets and browser `localStorage` storage for RSVPs and guest wishes.
 - `src/components/` contains the invitation sections and modal/control components. Reusable heading and decorative components live under `src/components/common/`.
 
-The storage provider is selected at runtime from `import.meta.env` in the following order: configured Supabase, configured Sheets, provider inferred from available credentials, or `local`. With no `.env`, RSVP/wish submissions use `localStorage`.
+The storage provider uses configured Google Sheets credentials when available, otherwise it falls back to `localStorage`. With no `.env`, RSVP/wish submissions use `localStorage`.
 
 ## Commands
 
@@ -30,9 +30,8 @@ There is currently no test runner, lint script, or test suite in `package.json`.
 ## Configuration and storage
 
 - Copy `.env.example` to `.env` for external storage. Never commit `.env`.
-- Supabase setup is described in `README.md`; apply `supabase/schema.sql` in the Supabase SQL editor. The public schema allows guest inserts and public wish reads, and the app uses the Supabase anon key only.
 - Google Sheets setup uses `scripts/google-apps-script.gs`. It expects sheets named `RSVPs` and `Wishes`.
-- The Vite environment variables are `VITE_STORAGE_PROVIDER`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_GOOGLE_SCRIPT_URL`.
+- The Vite environment variables are `VITE_STORAGE_PROVIDER` and `VITE_GOOGLE_SCRIPT_URL`.
 - A local MP3 can be placed in `public/`; `weddingConfig.musicUrl` should use a public-root path such as `/music.mp3`. The app falls back to the generated Web Audio music box when no usable file is configured or playback fails.
 
 ## Key conventions

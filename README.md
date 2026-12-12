@@ -26,21 +26,11 @@ Mở file `src/config/weddingConfig.ts` để chỉnh sửa toàn bộ thông ti
 
 ## 3. Kết nối lưu trữ thật cho RSVP & Sổ lời chúc
 
-Sao chép `.env.example` thành `.env` và chọn một trong hai cách sau:
+Sao chép `.env.example` thành `.env` và cấu hình Google Sheets:
 
-### Cách A: Dùng Supabase (Khuyên dùng)
-1. Tạo dự án trên [Supabase](https://supabase.com/).
-2. Vào **SQL Editor**, chạy toàn bộ nội dung trong file `supabase/schema.sql`.
-3. Điền vào `.env`:
-   ```env
-   VITE_STORAGE_PROVIDER=supabase
-   VITE_SUPABASE_URL=https://xxxx.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-anon-key
-   ```
-
-### Cách B: Dùng Google Sheets (Google Apps Script)
+### Dùng Google Sheets (Google Apps Script)
 1. Tạo một Google Sheet mới.
-2. Vào **Extensions → Apps Script**, dán nội dung file `scripts/google-apps-script.gs` rồi **Deploy → New deployment → Web app** (quyền truy cập: *Anyone*).
+2. Vào **Extensions → Apps Script**, dán nội dung file `scripts/google-apps-script.gs` rồi **Deploy → New deployment → Web app** (quyền truy cập: *Anyone*). Script tự tạo một tab duy nhất tên `GuestResponses` để lưu cả RSVP và lời chúc.
 3. Điền URL Web App vào `.env`:
    ```env
    VITE_STORAGE_PROVIDER=sheets

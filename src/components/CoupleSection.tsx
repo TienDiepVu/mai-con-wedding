@@ -3,6 +3,7 @@ import { weddingConfig } from '../config/weddingConfig';
 import { PersonInfo } from '../types/wedding';
 import { SectionHeading } from './common/SectionHeading';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
+import { getInvitationSide } from '../utils/invitationVariant';
 
 function PersonCard({
   person,
@@ -61,8 +62,19 @@ function PersonCard({
 }
 
 export function CoupleSection() {
+  const invitationSide = getInvitationSide();
+  const people =
+    invitationSide === 'bride'
+      ? [
+          { person: weddingConfig.bride, familySide: 'Nhà Gái', delay: 0 },
+          { person: weddingConfig.groom, familySide: 'Nhà Trai', delay: 0.12 },
+        ]
+      : [
+          { person: weddingConfig.groom, familySide: 'Nhà Trai', delay: 0 },
+          { person: weddingConfig.bride, familySide: 'Nhà Gái', delay: 0.12 },
+        ];
   return (
-    <section id="couple" className="bg-silk-pattern py-20 sm:py-24">
+    <section id="couple" className="bg-silk-pattern py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Nhân Vật Chính"
@@ -71,7 +83,7 @@ export function CoupleSection() {
         />
 
         <div className="relative grid gap-8 md:grid-cols-2 lg:gap-12">
-          <PersonCard person={weddingConfig.groom} familySide="Nhà Trai" delay={0} />
+          <PersonCard {...people[0]} />
 
           {/* Huy hiệu Song Hỉ kết nối hai bên trên màn hình lớn */}
           <div className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:flex">
@@ -80,7 +92,7 @@ export function CoupleSection() {
             </div>
           </div>
 
-          <PersonCard person={weddingConfig.bride} familySide="Nhà Gái" delay={0.12} />
+          <PersonCard {...people[1]} />
         </div>
       </div>
     </section>

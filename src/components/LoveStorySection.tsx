@@ -4,12 +4,12 @@ import { SectionHeading } from './common/SectionHeading';
 
 export function LoveStorySection() {
   return (
-    <section id="story" className="bg-silk-pattern py-20 sm:py-24">
+    <section id="story" className="bg-silk-pattern py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Hành Trình Yêu Thương"
           title="Chuyện Tình Của Chúng Mình"
-          subtitle="Từ cuộc trò chuyện tình cờ đến lời hứa trăm năm — từng cột mốc đều là kỷ niệm vô giá."
+          subtitle="Từ những khoảnh khắc bình dị đến lời hẹn trọn đời — từng cột mốc đều trở thành kỷ niệm của chúng mình."
         />
 
         <div className="relative space-y-10 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-0.5 before:bg-primary-200 md:before:left-1/2 md:before:-translate-x-1/2">

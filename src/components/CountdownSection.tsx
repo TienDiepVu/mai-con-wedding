@@ -57,7 +57,7 @@ export function CountdownSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-frosted-rose py-20 text-ink-900 sm:py-24">
+    <section className="relative overflow-hidden bg-frosted-rose py-12 text-ink-900 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Đếm Ngược Khoảnh Khắc"

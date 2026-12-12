@@ -56,7 +56,7 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
   };
 
   return (
-    <section id="wishes" className="bg-silk-pattern py-20 sm:py-24">
+    <section id="wishes" className="bg-silk-pattern py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Sổ Lưu Bút"
@@ -165,7 +165,7 @@ export function GuestbookSection({ initialGuestName }: { initialGuestName: strin
                 <Loader2 className="h-6 w-6 animate-spin text-primary-600" />
               </div>
             ) : (
-              <div className="grid max-h-[540px] gap-4 overflow-y-auto pr-1 sm:grid-cols-2">
+              <div className="grid max-h-[540px] gap-4 overflow-y-auto pr-1">
                 {wishes.map((wish, idx) => (
                   <motion.article
                     key={wish.id}

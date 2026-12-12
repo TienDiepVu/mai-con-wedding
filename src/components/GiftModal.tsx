@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Copy, Gift, X } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { DoubleHappinessIcon } from './common/DoubleHappinessIcon';
+import { getCoupleHeadline, getInvitationSide } from '../utils/invitationVariant';
 
 interface GiftModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface GiftModalProps {
 
 export function GiftModal({ isOpen, onClose }: GiftModalProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const coupleHeadline = getCoupleHeadline(getInvitationSide());
 
   const handleCopy = async (id: string, accountNumber: string) => {
     try {
@@ -56,7 +58,7 @@ export function GiftModal({ isOpen, onClose }: GiftModalProps) {
                 Hộp Mừng Cưới Online
               </h3>
               <p className="mt-1.5 text-xs text-ink-500 sm:text-sm">
-                Cảm ơn tình cảm của bạn dành cho {weddingConfig.coupleHeadline}
+                Cảm ơn tình cảm của bạn dành cho {coupleHeadline}
               </p>
             </div>
 
