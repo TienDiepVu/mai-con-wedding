@@ -89,7 +89,7 @@ export function EnvelopeGate({
               <DoubleHappinessIcon className="h-14 w-14 text-accent-600" variant="plain" />
             </motion.div>
 
-            <h1 className="whitespace-nowrap font-script text-3xl font-semibold tracking-wide text-primary-700 sm:text-5xl">
+            <h1 className="whitespace-nowrap font-script text-4xl font-semibold tracking-wide text-primary-700 sm:text-5xl">
               {coupleHeadline}
             </h1>
             <p             className="mt-2 text-sm tracking-[0.25em] text-primary-700">

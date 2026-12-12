@@ -19,9 +19,9 @@ export function FloatingControls({
 }: FloatingControlsProps) {
   return (
     <>
-      {/* Nút điều khiển nhạc nền góc trên phải */}
+      {/* Nút điều khiển nhạc nền góc dưới phải */}
       {musicEnabled && (
-        <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <div className="fixed right-4 bottom-4 z-40 flex items-center gap-2">
           <button
             type="button"
             onClick={onToggleMusic}

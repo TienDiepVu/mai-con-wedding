@@ -12,7 +12,7 @@ export const weddingConfig: WeddingConfig = {
   weddingDateDisplay: "17 . 01 . 2027",
   lunarDateDisplay: "Ngày 10 tháng 12 năm Bính Ngọ",
   heroPhotoUrl: "/images/img-1-hero-hq.jpg",
-  musicEnabled: false,
+  musicEnabled: true,
   musicUrl: "/music.mp3",
   musicTitle: "Em đồng ý — I Do",
   mapEmbedUrl:
