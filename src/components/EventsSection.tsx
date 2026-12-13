@@ -39,6 +39,7 @@ export function EventsSection() {
             const venueName = isParty ? sideEventAddress.venueName : evt.venueName;
             const address = isParty ? sideEventAddress.address : evt.address;
             const mapUrl = isParty ? (sideEventAddress.mapUrl ?? evt.mapUrl) : evt.mapUrl;
+            const time = isParty && invitationSide === 'bride' ? '8:00' : evt.time;
             return (
             <motion.article
               key={evt.id}
@@ -71,7 +72,7 @@ export function EventsSection() {
                 <div className="mt-4 space-y-2.5 text-sm text-ink-700">
                   <div className="flex items-center gap-2.5">
                     <Clock className="h-4 w-4 shrink-0 text-primary-600" />
-                    <span className="font-semibold text-primary-700">{evt.time}</span>
+                    <span className="font-semibold text-primary-700">{time}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Calendar className="h-4 w-4 shrink-0 text-primary-600" />

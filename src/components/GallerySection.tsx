@@ -72,7 +72,7 @@ export function GallerySection() {
           subtitle="Lưu giữ những ánh nhìn và nụ cười rạng rỡ nhất trước ngày chung đôi."
         />
 
-        <div className="relative">
+        <div className="relative sm:hidden">
           <motion.div
             key={photos[galleryIndex].id}
             role="button"
@@ -145,6 +145,43 @@ export function GallerySection() {
               />
             ))}
           </div>
+        </div>
+
+        <div className="hidden grid-cols-2 gap-4 sm:grid md:grid-cols-3 md:gap-5">
+          {photos.map((photo, idx) => {
+            const spanClass =
+              photo.span === 'wide'
+                ? 'col-span-2 aspect-[16/9]'
+                : photo.span === 'tall'
+                  ? 'row-span-2 aspect-[3/4] md:aspect-auto'
+                  : 'aspect-square';
+
+            return (
+              <motion.button
+                key={photo.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                className={`group relative overflow-hidden rounded-3xl border border-primary-600/12 bg-white shadow-sm cursor-pointer ${spanClass}`}
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.caption}
+                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-primary-950/70 via-transparent to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <div className="flex w-full items-center justify-between gap-2 text-left text-xs text-surface-50">
+                    <span className="line-clamp-2 font-medium">{photo.caption}</span>
+                    <Expand className="h-4 w-4 shrink-0 text-accent-400" />
+                  </div>
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
